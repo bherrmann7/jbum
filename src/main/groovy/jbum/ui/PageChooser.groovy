@@ -22,8 +22,6 @@ public class PageChooser {
 
     public static void main(String[] args) {
 
-        System.setSecurityManager(null);
-
         if (args.length != 0) {
             new App(new File(args[0]));
             return;

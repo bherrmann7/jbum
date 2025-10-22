@@ -5,22 +5,46 @@ plugins {
     // id 'org.hidetake.ssh' version '0.4.2'  // Commented out - not used in build
     id 'idea'
     id 'java'
+    id 'groovy'
     id 'application'
 }
 
-
-allprojects {
-    apply plugin: 'groovy'
-    sourceCompatibility = '1.6'
-    targetCompatibility = '1.6'
+java {
+    sourceCompatibility = JavaVersion.VERSION_1_8
+    targetCompatibility = JavaVersion.VERSION_1_8
 }
 
-mainClassName = 'jbum.ui.Command'
+application {
+    mainClass = 'jbum.ui.Command'
+    applicationDefaultJvmArgs = [
+        // Required for old Groovy 2.3.7 to work with modern Java
+        // java.base opens
+        '--add-opens=java.base/java.lang=ALL-UNNAMED',
+        '--add-opens=java.base/java.util=ALL-UNNAMED',
+        '--add-opens=java.base/java.text=ALL-UNNAMED',
+        '--add-opens=java.base/java.io=ALL-UNNAMED',
+        '--add-opens=java.base/java.net=ALL-UNNAMED',
+        '--add-opens=java.base/java.lang.reflect=ALL-UNNAMED',
+        '--add-opens=java.base/java.security=ALL-UNNAMED',
+        '--add-opens=java.base/sun.nio.ch=ALL-UNNAMED',
+        '--add-opens=java.base/jdk.internal.loader=ALL-UNNAMED',
+        // java.desktop opens for Swing/AWT
+        '--add-opens=java.desktop/javax.swing=ALL-UNNAMED',
+        '--add-opens=java.desktop/javax.swing.table=ALL-UNNAMED',
+        '--add-opens=java.desktop/javax.swing.border=ALL-UNNAMED',
+        '--add-opens=java.desktop/javax.swing.text=ALL-UNNAMED',
+        '--add-opens=java.desktop/java.awt=ALL-UNNAMED',
+        '--add-opens=java.desktop/java.awt.event=ALL-UNNAMED',
+        '--add-opens=java.desktop/sun.awt=ALL-UNNAMED',
+        '--add-opens=java.desktop/sun.swing=ALL-UNNAMED',
+        '--add-opens=java.desktop/sun.lwawt=ALL-UNNAMED',
+        '--add-exports=java.desktop/sun.lwawt.macosx=ALL-UNNAMED',
+        '--add-opens=java.desktop/sun.lwawt.macosx=ALL-UNNAMED'
+    ]
+}
 
 compileGroovy {
     options.compilerArgs << '-XDignore.symbol.file'
-    options.fork = true
-    options.forkOptions.executable = 'javac'
 }
 
 repositories {
@@ -30,17 +54,17 @@ repositories {
 
 //  jsch
 dependencies {
-    implementation module('org.codehaus.groovy:groovy:2.3.7')
-    implementation module(':junit:3.8.2')
-    implementation module(':jazzy-core:')
-    implementation module(':jazzy-swing:')
-    implementation module(':joda-time:1.2.1')
-    implementation module(':meta:')
+    implementation 'org.codehaus.groovy:groovy:2.3.7'
+    implementation name: 'junit-3.8.2'
+    implementation name: 'jazzy-core'
+    implementation name: 'jazzy-swing'
+    implementation name: 'joda-time-1.2.1'
+    implementation name: 'meta'
     implementation 'junit:junit:4.12'
 
-    implementation module('com.fasterxml.jackson.core:jackson-databind:2.9.5')
-    implementation module('com.fasterxml.jackson.core:jackson-core:2.9.5')
-    implementation module('com.fasterxml.jackson.core:jackson-annotations:2.9.5')
+    implementation 'com.fasterxml.jackson.core:jackson-databind:2.9.5'
+    implementation 'com.fasterxml.jackson.core:jackson-core:2.9.5'
+    implementation 'com.fasterxml.jackson.core:jackson-annotations:2.9.5'
 }
 
 task copyFiles(type: Copy, dependsOn: [jar]) {
@@ -52,23 +76,23 @@ task copyFiles(type: Copy, dependsOn: [jar]) {
 
 task runSample(type: JavaExec) {
     classpath = sourceSets.main.runtimeClasspath
-    main = 'jbum.ui.Command'
+    mainClass = 'jbum.ui.Command'
     args '/Users/bob/Desktop/picture-pile/cannon-photos'
 }
 
 task runDump(type: JavaExec) {
     classpath = sourceSets.main.runtimeClasspath
-    main = 'jbum.ui.Command'
+    mainClass = 'jbum.ui.Command'
     args 'dump', '/Users/bob/Desktop/picture-pile/cannon-photos'
 }
 
 task runEx(type: JavaExec) {
     classpath = sourceSets.main.runtimeClasspath
-    main = 'jbum.ui.Command'
+    mainClass = 'jbum.ui.Command'
     args '/home/bob/huh'
 }
 
 task runApp(type: JavaExec) {
     classpath = sourceSets.main.runtimeClasspath
-    main = 'jbum.ui.PageChooser'
+    mainClass = 'jbum.ui.PageChooser'
 }
