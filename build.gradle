@@ -1,22 +1,12 @@
 // used by application plugin
 
-buildscript {
-    repositories {
-        jcenter()
-    }
-    dependencies {
-        classpath 'com.github.jengelman.gradle.plugins:shadow:4.0.2'
-    }
-}
-
 plugins {
-    id 'org.hidetake.ssh' version '0.4.2'
+    // id 'com.github.johnrengelman.shadow' version '8.1.1'  // Temporarily disabled due to network issues
+    // id 'org.hidetake.ssh' version '0.4.2'  // Commented out - not used in build
     id 'idea'
+    id 'java'
+    id 'application'
 }
-
-apply plugin: 'com.github.johnrengelman.shadow'
-apply plugin: 'java'
-apply plugin:'application'
 
 
 allprojects {
@@ -40,21 +30,21 @@ repositories {
 
 //  jsch
 dependencies {
-    compile module('org.codehaus.groovy:groovy:2.3.7')
-    compile module(':junit:3.8.2')
-    compile module(':jazzy-core:')
-    compile module(':jazzy-swing:')
-    compile module(':joda-time:1.2.1')
-    compile module(':meta:')
-    compile 'junit:junit:4.12'
+    implementation module('org.codehaus.groovy:groovy:2.3.7')
+    implementation module(':junit:3.8.2')
+    implementation module(':jazzy-core:')
+    implementation module(':jazzy-swing:')
+    implementation module(':joda-time:1.2.1')
+    implementation module(':meta:')
+    implementation 'junit:junit:4.12'
 
-    compile module('com.fasterxml.jackson.core:jackson-databind:2.9.5')
-    compile module('com.fasterxml.jackson.core:jackson-core:2.9.5')
-    compile module('com.fasterxml.jackson.core:jackson-annotations:2.9.5')
+    implementation module('com.fasterxml.jackson.core:jackson-databind:2.9.5')
+    implementation module('com.fasterxml.jackson.core:jackson-core:2.9.5')
+    implementation module('com.fasterxml.jackson.core:jackson-annotations:2.9.5')
 }
 
 task copyFiles(type: Copy, dependsOn: [jar]) {
-    from configurations.runtime
+    from configurations.runtimeClasspath
     from("build/libs")
     into("webstart/lib")
     include('*.jar')
